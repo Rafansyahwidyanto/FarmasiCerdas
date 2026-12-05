@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Farces – Farmasi Cerdas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--text:#16211e;--muted:#6b7773;--main:#0f8f76;--soft:#e3f2ed;--line:#e4e0d4;--shadow:0 8px 30px rgba(20,40,35,.08);
+--sans:Inter,Arial,sans-serif;--head:"Space Grotesk",Inter,Arial,sans-serif;--mono:"JetBrains Mono",Consolas,monospace;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101715;--card:#18221f;--text:#e8f1ee;--muted:#9bb0a9;--main:#3fc6a8;--soft:#1f3a34;--line:#2b3b37;--shadow:0 8px 30px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--bg:#101715;--card:#18221f;--text:#e8f1ee;--muted:#9bb0a9;--main:#3fc6a8;--soft:#1f3a34;--line:#2b3b37;--shadow:0 8px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+nav{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(760px,calc(100% - 24px));background:var(--card);border:1px solid var(--line);border-radius:40px;box-shadow:var(--shadow);padding:10px 14px 10px 24px;display:flex;align-items:center;gap:14px;z-index:20}
+nav .brand{font-family:var(--head);font-weight:700;font-size:18px;color:var(--text);text-decoration:none;white-space:nowrap}
+nav .links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav .links a{color:var(--muted);text-decoration:none;font-size:14px;padding:6px 12px;border-radius:20px;white-space:nowrap}
+nav .links a:hover{color:var(--main);background:var(--soft)}
+#tema{border:0;background:var(--soft);border-radius:50%;width:36px;height:36px;font-size:17px;cursor:pointer;flex-shrink:0}
+.label{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin:0 0 10px}
+h1,h2,h3{font-family:var(--head);margin:0;line-height:1.15}
+h1{font-size:clamp(34px,6vw,58px)}
+h2{font-size:clamp(26px,4vw,38px);margin-bottom:26px}
+h3{font-size:20px}
+section{padding:70px 0 10px}
+.hero{padding-top:130px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+.hero p.lead{color:var(--muted);font-size:17px;max-width:520px;margin:16px 0 22px}
+.hero b.hl{color:var(--main)}
+.search{display:flex;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:40px;padding:6px 6px 6px 20px;box-shadow:var(--shadow);max-width:520px}
+.search input{flex:1;min-width:0;border:0;background:transparent;color:var(--text);font-size:15px;font-family:var(--sans);outline:none}
+.btn{background:var(--main);color:#fff;border:0;border-radius:30px;padding:11px 22px;font-size:14px;font-family:var(--mono);cursor:pointer}
+.btn:hover{opacity:.88}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font-family:var(--mono);font-size:12px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:8px;padding:4px 10px}
+button.chip{cursor:pointer}button.chip:hover{border-color:var(--main);color:var(--main)}
+.stats{display:flex;gap:30px;margin-top:30px;flex-wrap:wrap}
+.stats b{display:block;font-family:var(--head);font-size:32px;color:var(--main)}
+.stats span{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.visual{background:linear-gradient(135deg,#0f8f76,#5fd0b4);border-radius:28px;min-height:300px;display:grid;place-items:center;font-size:110px;position:relative;box-shadow:var(--shadow)}
+.visual i{position:absolute;font-style:normal;font-family:var(--mono);font-size:12px;background:var(--card);color:var(--text);padding:6px 12px;border-radius:20px;box-shadow:var(--shadow)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.thumb{height:130px;display:grid;place-items:center;font-size:52px}
+.c0{background:linear-gradient(135deg,#bfe9dd,#e9f8f3)}.c1{background:linear-gradient(135deg,#ffd9c4,#fff0e6)}.c2{background:linear-gradient(135deg,#d6e4ff,#eef3ff)}
+.c3{background:linear-gradient(135deg,#ffe8a8,#fff7de)}.c4{background:linear-gradient(135deg,#f9cfe0,#fdeef4)}.c5{background:linear-gradient(135deg,#d9d2f6,#f0ecfc)}
+.body{padding:18px 20px 16px;display:flex;flex-direction:column;flex:1}
+.body p{color:var(--muted);font-size:14.5px;margin:8px 0 12px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.more{margin-top:auto;border:0;border-top:1px solid var(--line);background:none;color:var(--text);font-family:var(--mono);font-size:14px;text-align:left;padding:12px 0 0;cursor:pointer}
+.more:hover{color:var(--main)}
+.num{font-family:var(--mono);color:var(--main);font-size:13px}
+.simple{padding:22px}
+.simple ul{padding-left:18px;margin:10px 0 0;color:var(--muted);font-size:14.5px}
+.simple li{margin-bottom:6px}
+.gol{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:22px}
+.dot{width:44px;height:44px;border-radius:50%;border:5px solid;margin-bottom:12px;display:grid;place-items:center;font-weight:700;font-family:var(--head)}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:30px;border:1px dashed var(--line);border-radius:14px}
+.team{width:100%;border-collapse:collapse;font-size:14.5px}
+.team td,.team th{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+.team th{font-family:var(--mono);font-size:12px;color:var(--muted);font-weight:500}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.warn{background:var(--soft);border-radius:14px;padding:16px 20px;font-size:14px;margin-top:40px}
+footer{text-align:center;font-family:var(--mono);font-size:12px;color:var(--muted);padding:40px 0 50px}
+#modal{position:fixed;inset:0;background:rgba(10,20,18,.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
+#modal.open{display:flex}
+.box{background:var(--card);border-radius:18px;max-width:560px;width:100%;max-height:85vh;overflow-y:auto;padding:26px;position:relative}
+.box dt{font-family:var(--mono);font-size:12px;color:var(--main);margin-top:14px;text-transform:uppercase;letter-spacing:.06em}
+.box dd{margin:2px 0 0;font-size:14.5px;color:var(--text)}
+#tutup{position:absolute;top:14px;right:16px;border:0;background:var(--soft);color:var(--text);border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:15px}
+@media (max-width:760px){.hero,.two{grid-template-columns:1fr}.visual{min-height:200px;font-size:80px}nav{padding-left:16px}nav .brand{font-size:16px}}
+</style>
+</head>
+<body>
+<nav>
+ <a class="brand" href="#atas">💊 Farces</a>
+ <div class="links">
+  <a href="#obat">Obat</a><a href="#edukasi">Edukasi</a><a href="#penyakit">Penyakit</a><a href="#tips">Tips</a>
+ </div>
+ <button id="tema" aria-label="Ganti tema">🌙</button>
+</nav>
+
+<main class="wrap" id="atas">
+ <div class="hero">
+  <div>
+   <p class="label">// Farmasi Cerdas</p>
+   <h1>Kenali Obat,<br><b class="hl">Gunakan dengan Tepat.</b></h1>
+   <p class="lead">Media informasi dan edukasi kefarmasian untuk membantu masyarakat memahami penggunaan obat secara aman dan rasional.</p>
+   <div class="search">
+    <input type="text" id="cariHero" placeholder="Cari nama obat, mis. paracetamol">
+    <button class="btn" id="btnHero">Cari →</button>
+   </div>
+   <div class="quick" id="quick"></div>
+   <div class="stats">
+    <div><b id="sObat">0</b><span>Informasi obat</span></div>
+    <div><b id="sPenyakit">0</b><span>Kelompok penyakit</span></div>
+    <div><b id="sEdukasi">0</b><span>Materi edukasi</span></div>
+   </div>
+  </div>
+  <div class="visual">💊<i style="top:22px;left:18px">✔ Sumber terpercaya</i><i style="bottom:24px;right:18px">Cek etiket dulu</i></div>
+ </div>
+
+ <section id="obat">
+  <p class="label">// Informasi Obat</p>
+  <h2>Cari Obat yang Ingin Anda Ketahui</h2>
+  <div class="search" style="margin-bottom:24px">
+   <input type="text" id="cariObat" placeholder="Cari nama, golongan, atau kegunaan…">
+   <button class="btn" id="btnReset">Semua</button>
+  </div>
+  <p class="label" id="hasilInfo"></p>
+  <div class="grid" id="daftarObat"></div>
+ </section>
+
+ <section id="edukasi">
+  <p class="label">// Edukasi</p>
+  <h2>Belajar Menggunakan Obat dengan Benar</h2>
+  <div class="grid" id="daftarEdukasi"></div>
+  <div class="gol">
+   <div class="card simple"><div class="dot" style="border-color:#2fa84f;color:#2fa84f">●</div><h3>Obat Bebas</h3><p class="sub" style="color:var(--muted);font-size:14.5px">Lingkaran hijau. Dapat dibeli tanpa resep.</p></div>
+   <div class="card simple"><div class="dot" style="border-color:#2f6fd0;color:#2f6fd0">●</div><h3>Obat Bebas Terbatas</h3><p style="color:var(--muted);font-size:14.5px">Lingkaran biru. Tanpa resep, dengan tanda peringatan pada kemasan.</p></div>
+   <div class="card simple"><div class="dot" style="border-color:#d33;color:#d33">K</div><h3>Obat Keras</h3><p style="color:var(--muted);font-size:14.5px">Lingkaran merah, huruf K. Harus dengan resep dokter.</p></div>
+  </div>
+ </section>
+
+ <section id="penyakit">
+  <p class="label">// Penyakit</p>
+  <h2>Penyakit Umum yang Sering Dijumpai</h2>
+  <div class="grid" id="daftarPenyakit"></div>
+ </section>
+
+ <section id="tips">
+  <p class="label">// Tips Farmasi</p>
+  <h2>Kebiasaan Kecil, Dampak Besar</h2>
+  <div class="grid" id="daftarTips"></div>
+ </section>
+
+
+  <div class="warn">⚠️ Informasi di Farces hanya untuk edukasi dan bukan pengganti konsultasi dengan dokter atau apoteker.</div>
+ </section>
+</main>
+<footer>© 2026 Farmasi Cerdas · Dibuat dengan HTML, CSS &amp; JS</footer>
+
+<div id="modal"><div class="box"><button id="tutup" aria-label="Tutup">✕</button><p class="label" id="mTag"></p><h2 id="mJudul" style="margin-bottom:8px"></h2><dl id="mIsi"></dl></div></div>
+
+<script>
+// ===== DATA =====
+var dataObat = [
+ {nama:"Paracetamol",golongan:"Obat bebas (analgesik-antipiretik)",indikasi:"Menurunkan demam dan meredakan nyeri ringan hingga sedang, misalnya sakit kepala dan nyeri gigi.",aturan:"Dewasa umumnya 500–1000 mg per kali, jarak minimal 4–6 jam, maksimal 4 gram per hari. Ikuti aturan pada kemasan.",efek:"Jarang pada dosis normal. Dosis berlebih dapat merusak hati.",kontra:"Alergi paracetamol, gangguan hati berat. Hati-hati bila minum alkohol rutin dan jangan memakai beberapa obat yang sama-sama mengandung paracetamol.",simpan:"Suhu ruang, tempat kering, terhindar dari cahaya langsung."},
+ {nama:"Ibuprofen",golongan:"Obat anti-inflamasi nonsteroid (OAINS)",indikasi:"Meredakan nyeri, peradangan, dan demam.",aturan:"Dewasa umumnya 200–400 mg tiap 4–6 jam, diminum sesudah makan. Batas harian mengikuti label produk.",efek:"Nyeri ulu hati, mual, tukak lambung, gangguan ginjal pada penggunaan lama.",kontra:"Tukak lambung, alergi OAINS/aspirin, gangguan ginjal berat, kehamilan trimester akhir. Hati-hati pada penderita asma dan hipertensi.",simpan:"Suhu ruang, wadah tertutup rapat, jauhkan dari lembap."},
+ {nama:"Cetirizine",golongan:"Antihistamin generasi kedua",indikasi:"Meredakan gejala alergi seperti bersin, hidung berair, mata gatal, dan biduran.",aturan:"Dewasa umumnya 10 mg sekali sehari. Anak mengikuti petunjuk produk atau tenaga kesehatan.",efek:"Mengantuk, mulut kering, sakit kepala.",kontra:"Alergi cetirizine atau hidroksizin, gangguan ginjal berat. Hati-hati saat mengemudi atau mengoperasikan mesin.",simpan:"Suhu ruang, jauhkan dari panas dan lembap."},
+ {nama:"Omeprazole",golongan:"Penghambat pompa proton (PPI) – obat keras",indikasi:"Mengurangi asam lambung pada maag, GERD, dan tukak lambung.",aturan:"Umumnya diminum sekali sehari sebelum makan pagi. Dosis dan lama terapi sesuai arahan dokter/apoteker.",efek:"Sakit kepala, diare, mual, nyeri perut.",kontra:"Alergi omeprazole atau golongan PPI. Penggunaan jangka panjang perlu pengawasan tenaga kesehatan.",simpan:"Suhu ruang, tempat kering, wadah tertutup rapat."},
+ {nama:"Amoxicillin",golongan:"Antibiotik golongan penisilin – obat keras",indikasi:"Infeksi bakteri tertentu, misalnya infeksi saluran napas, telinga, dan saluran kemih. Tidak untuk infeksi virus seperti flu.",aturan:"Hanya dengan resep dokter. Habiskan sesuai lama terapi yang diresepkan.",efek:"Diare, mual, ruam kulit. Reaksi alergi berat (sesak, bengkak) perlu penanganan darurat.",kontra:"Alergi penisilin. Jangan membeli atau menghentikan antibiotik sendiri.",simpan:"Suhu ruang, tempat kering. Sirup rekonstitusi mengikuti petunjuk label (umumnya disimpan dingin dan dibatasi masa pakainya)."},
+ {nama:"Antasida",golongan:"Obat bebas terbatas (penetral asam lambung)",indikasi:"Meredakan gejala maag, perih ulu hati, dan kembung akibat asam lambung.",aturan:"Umumnya tablet kunyah atau sirup 3–4 kali sehari, sekitar 1 jam setelah makan dan sebelum tidur. Ikuti label produk.",efek:"Sembelit atau diare tergantung kandungan (aluminium/magnesium).",kontra:"Gangguan ginjal berat. Beri jarak dengan obat lain karena dapat mengurangi penyerapannya.",simpan:"Suhu ruang, wadah tertutup, hindari lembap."}
+];
+var dataEdukasi = [
+ {j:"Cara Menggunakan Obat Sesuai Aturan",p:["Baca aturan pakai: jumlah, frekuensi, dan sebelum/sesudah makan.","Gunakan alat takar yang tersedia untuk sirup, bukan sendok rumah tangga.","Jangan menambah atau mengurangi dosis sendiri."]},
+ {j:"Cara Membaca Etiket Obat",p:["Periksa nama obat, kandungan, dan kekuatan (mg).","Cek aturan pakai, indikasi, dan peringatan.","Lihat tanggal kedaluwarsa dan nomor izin edar BPOM."]},
+ {j:"Penggunaan Antibiotik Secara Rasional",p:["Antibiotik hanya untuk infeksi bakteri dan dengan resep dokter.","Habiskan sesuai anjuran dokter walau gejala membaik.","Penggunaan salah dapat memicu resistensi antibiotik."]},
+ {j:"Risiko Penggunaan Obat Tanpa Petunjuk",p:["Efek samping dan keracunan akibat dosis berlebih.","Interaksi dengan obat lain atau makanan.","Penyakit sebenarnya tidak tertangani dengan tepat."]}
+];
+var dataPenyakit = [
+ {n:"Demam",a:"Suhu tubuh meningkat di atas normal, umumnya tanda tubuh melawan infeksi.",s:"Infeksi virus/bakteri, peradangan, reaksi vaksin.",g:"Badan hangat, menggigil, berkeringat, lemas, sakit kepala.",t:"Istirahat, minum cukup, kompres hangat. Obat penurun demam sesuai label.",d:"Demam lebih dari 3 hari, suhu sangat tinggi, kejang, bayi di bawah 3 bulan, sesak, atau penurunan kesadaran."},
+ {n:"Batuk dan Flu",a:"Infeksi saluran napas atas yang umumnya disebabkan virus.",s:"Virus influenza, rhinovirus, dan virus pernapasan lain.",g:"Batuk, pilek, hidung tersumbat, bersin, nyeri tenggorokan, demam ringan.",t:"Istirahat, banyak minum, obat gejala sesuai kebutuhan. Antibiotik tidak diperlukan untuk infeksi virus.",d:"Sesak napas, batuk lebih dari 2 minggu, dahak berdarah, demam tinggi berkepanjangan."},
+ {n:"Maag dan GERD",a:"Gangguan lambung akibat asam berlebih; GERD adalah naiknya asam lambung ke kerongkongan.",s:"Pola makan tidak teratur, makanan pedas/asam, kopi, stres, infeksi H. pylori, merokok.",g:"Perih ulu hati, mual, kembung, rasa panas di dada, rasa asam di mulut.",t:"Makan teratur porsi kecil, hindari pemicu, jangan langsung berbaring setelah makan. Antasida/obat lambung sesuai arahan.",d:"Muntah darah, tinja hitam, sulit menelan, berat badan turun tanpa sebab, gejala tidak membaik."},
+ {n:"Hipertensi",a:"Tekanan darah tinggi yang berlangsung terus-menerus.",s:"Konsumsi garam berlebih, kurang gerak, obesitas, stres, faktor keturunan, usia.",g:"Sering tanpa gejala; kadang sakit kepala, pusing, tengkuk berat.",t:"Kurangi garam, olahraga teratur, jaga berat badan. Obat antihipertensi hanya sesuai resep dan harus diminum rutin.",d:"Tekanan darah sangat tinggi, nyeri dada, sesak, lemah satu sisi tubuh, atau gangguan bicara."},
+ {n:"Diabetes Melitus",a:"Gangguan metabolisme dengan kadar gula darah tinggi karena kekurangan atau resistensi insulin.",s:"Faktor keturunan, obesitas, pola makan tinggi gula, kurang aktivitas fisik.",g:"Sering haus, sering buang air kecil, mudah lapar, lemas, berat badan turun, luka sulit sembuh.",t:"Atur pola makan, aktif bergerak, pantau gula darah. Obat atau insulin hanya sesuai resep.",d:"Gula darah sangat tinggi atau rendah, kebingungan, napas berbau buah, muntah terus-menerus."}
+];
+var dataTips = [
+ {j:"Simpan Obat dengan Benar",p:"Simpan di tempat sejuk, kering, terhindar dari cahaya matahari, dan jauh dari jangkauan anak-anak. Ikuti petunjuk penyimpanan pada kemasan."},
+ {j:"Kenali Obat Kedaluwarsa",p:"Cek tanggal kedaluwarsa. Waspadai perubahan warna, bau, bentuk, atau tablet yang rapuh dan lembap."},
+ {j:"Cara Membuang Obat",p:"Keluarkan obat dari kemasan, hancurkan, campur dengan ampas kopi atau tanah, bungkus rapat, lalu buang ke tempat sampah. Rusak etiket agar data tidak terbaca."},
+ {j:"Sebelum Mengonsumsi Obat",p:"Baca etiket, cek alergi, ketahui obat lain yang sedang dipakai, dan tanyakan pada apoteker bila ragu."},
+ {j:"Antibiotik Sesuai Resep",p:"Jangan membeli atau memakai antibiotik tanpa resep dan jangan menyimpan sisa antibiotik untuk dipakai lagi."}
+];
+
+// ===== FUNGSI BANTU =====
+function $(id){return document.getElementById(id);}
+function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+var ikonObat=["💊","💊","🤧","🧪","💉","🫧"];
+var ikonPenyakit=["🌡️","🤒","🔥","❤️","🩸"];
+var ikonTips=["🏠","📅","🗑️","✅","💉"];
+
+// ===== POP-UP DETAIL =====
+function bukaModal(tag,judul,baris){
+ $("mTag").textContent="// "+tag;
+ $("mJudul").textContent=judul;
+ var h="";
+ for(var i=0;i<baris.length;i++){h+="<dt>"+esc(baris[i][0])+"</dt><dd>"+esc(baris[i][1])+"</dd>";}
+ $("mIsi").innerHTML=h;
+ $("modal").classList.add("open");
+}
+function tutupModal(){$("modal").classList.remove("open");}
+$("tutup").addEventListener("click",tutupModal);
+$("modal").addEventListener("click",function(e){if(e.target===this){tutupModal();}});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){tutupModal();}});
+
+// ===== OBAT + PENCARIAN =====
+function tampilObat(kata){
+ var q=kata.toLowerCase().trim(),html="",jumlah=0;
+ for(var i=0;i<dataObat.length;i++){
+  var o=dataObat[i];
+  if(q===""||(o.nama+" "+o.golongan+" "+o.indikasi).toLowerCase().indexOf(q)!==-1){
+   jumlah++;
+   html+='<div class="card"><div class="thumb c'+(i%6)+'">'+ikonObat[i]+'</div><div class="body"><h3>'+esc(o.nama)+'</h3><p>'+esc(o.indikasi)+'</p><div class="tags"><span class="chip">'+esc(o.golongan.split(" (")[0].split(" –")[0])+'</span></div><button class="more" data-obat="'+i+'">→ Lihat detail</button></div></div>';
+  }
+ }
+ if(jumlah===0){html='<div class="empty">Obat “'+esc(kata)+'” tidak ditemukan. Coba nama lain, misalnya paracetamol.</div>';}
+ $("daftarObat").innerHTML=html;
+ $("hasilInfo").textContent=q===""?"Menampilkan semua obat ("+jumlah+")":"Ditemukan "+jumlah+" hasil";
+}
+$("daftarObat").addEventListener("click",function(e){
+ var b=e.target.closest("[data-obat]");
+ if(!b){return;}
+ var o=dataObat[b.getAttribute("data-obat")];
+ bukaModal(o.golongan,o.nama,[["Indikasi",o.indikasi],["Aturan pakai dan dosis",o.aturan],["Efek samping",o.efek],["Kontraindikasi dan perhatian",o.kontra],["Penyimpanan",o.simpan]]);
+});
+$("cariObat").addEventListener("input",function(){tampilObat(this.value);});
+$("btnReset").addEventListener("click",function(){$("cariObat").value="";tampilObat("");});
+function cariDariHero(kata){
+ var k=(typeof kata==="string")?kata:$("cariHero").value;
+ $("cariObat").value=k;
+ tampilObat(k);
+ $("obat").scrollIntoView();
+}
+$("btnHero").addEventListener("click",function(){cariDariHero();});
+$("cariHero").addEventListener("keydown",function(e){if(e.key==="Enter"){cariDariHero();}});
+
+// chip pencarian cepat
+var q="";
+for(var a=0;a<dataObat.length;a++){q+='<button class="chip" data-q="'+esc(dataObat[a].nama)+'">'+esc(dataObat[a].nama)+'</button>';}
+$("quick").innerHTML=q;
+$("quick").addEventListener("click",function(e){var b=e.target.closest("[data-q]");if(b){$("cariHero").value=b.getAttribute("data-q");cariDariHero(b.getAttribute("data-q"));}});
+
+// ===== EDUKASI =====
+var h="";
+for(var b=0;b<dataEdukasi.length;b++){
+ h+='<div class="card simple"><span class="num">0'+(b+1)+'</span><h3>'+esc(dataEdukasi[b].j)+'</h3><ul>';
+ for(var c=0;c<dataEdukasi[b].p.length;c++){h+="<li>"+esc(dataEdukasi[b].p[c])+"</li>";}
+ h+="</ul></div>";
+}
+$("daftarEdukasi").innerHTML=h;
+
+// ===== PENYAKIT =====
+h="";
+for(var d=0;d<dataPenyakit.length;d++){
+ var p=dataPenyakit[d];
+ h+='<div class="card"><div class="thumb c'+((d+2)%6)+'">'+ikonPenyakit[d]+'</div><div class="body"><h3>'+esc(p.n)+'</h3><p>'+esc(p.a)+'</p><button class="more" data-sakit="'+d+'">→ Lihat detail</button></div></div>';
+}
+$("daftarPenyakit").innerHTML=h;
+$("daftarPenyakit").addEventListener("click",function(e){
+ var b=e.target.closest("[data-sakit]");
+ if(!b){return;}
+ var p=dataPenyakit[b.getAttribute("data-sakit")];
+ bukaModal("Penyakit",p.n,[["Pengertian",p.a],["Penyebab",p.s],["Gejala umum",p.g],["Penanganan umum",p.t],["Segera konsultasi tenaga kesehatan bila",p.d]]);
+});
+
+// ===== TIPS =====
+h="";
+for(var f=0;f<dataTips.length;f++){
+ h+='<div class="card simple"><div style="font-size:30px">'+ikonTips[f]+'</div><h3 style="margin-top:8px">'+esc(dataTips[f].j)+'</h3><p style="color:var(--muted);font-size:14.5px">'+esc(dataTips[f].p)+'</p></div>';
+}
+$("daftarTips").innerHTML=h;
+
+// ===== TEMA GELAP / TERANG =====
+var gelap=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;
+function setTema(){
+ document.documentElement.setAttribute("data-theme",gelap?"dark":"light");
+ $("tema").textContent=gelap?"☀️":"🌙";
+}
+$("tema").addEventListener("click",function(){gelap=!gelap;setTema();});
+setTema();
+
+// ===== STATISTIK =====
+$("sObat").textContent=dataObat.length;
+$("sPenyakit").textContent=dataPenyakit.length;
+$("sEdukasi").textContent=dataEdukasi.length;
+tampilObat("");
+</script>
+</body>
+</html>
